@@ -1,0 +1,32 @@
+# 显式项目名，兼容中文工作目录，确保容器与数据卷名称稳定。
+name: enterprise-qa
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: enterprise-qa-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_123456
+      MYSQL_DATABASE: db_enterprise_qa
+      MYSQL_USER: qa_app
+      MYSQL_PASSWORD: qa_password
+      TZ: UTC
+    ports:
+      # 宿主机与容器内 MySQL 均使用默认端口 3306。
+      - "3306:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot_123456 --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql_data:
+

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+server/.env
+
+# 运行期数据
+server/storage/*
+!server/storage/.gitkeep
+server/uploads/*
+!server/uploads/.gitkeep
+server/instance/
+
+# 前端
+client/node_modules/
+client/dist/
+*.local
+
+# 工具与系统文件
+.npm-cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.preview/
+server/preview_server.py
+.resume_work/
+

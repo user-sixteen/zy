@@ -1,0 +1,22 @@
+# Web 框架与数据库
+Flask==3.1.2
+Flask-SQLAlchemy==3.1.1
+Flask-Cors==6.0.1
+SQLAlchemy==2.0.43
+PyMySQL==1.1.2
+# MySQL 8 默认 caching_sha2_password 认证需要 RSA 加密支持。
+cryptography==49.0.0
+PyJWT==2.10.1
+python-dotenv==1.1.1
+
+# LangChain RAG 与向量数据库
+langchain-core==1.9.6
+langchain-ollama==1.2.0
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
+pypdf==6.21.4
+
+# 测试
+pytest==8.4.2
+
